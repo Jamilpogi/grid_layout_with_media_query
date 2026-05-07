@@ -1,0 +1,673 @@
+/* ================================================================
+   MERIDIAN — CSS Grid Layout
+   ================================================================
+   Grid Concepts Demonstrated:
+   · display: grid on .page-grid
+   · grid-template-columns (three-column layout)
+   · grid-template-rows
+   · grid-column-start / grid-column-end (header, footer, featured, sidebar, cards)
+   · Named grid areas via grid-area (optional labeling in comments)
+   ================================================================ */
+
+
+/* ----------------------------------------------------------------
+   CSS Custom Properties (Design Tokens)
+---------------------------------------------------------------- */
+:root {
+    /* Colors */
+    --ink: #1a1410;
+    --ink-light: #4a3f35;
+    --ink-muted: #8a7d72;
+    --cream: #f5f0e8;
+    --cream-dark: #ece5d8;
+    --accent: #b8472a;
+    --accent-alt: #2a5c6b;
+    --white: #ffffff;
+
+    /* Card palette */
+    --teal: #1f4e5f;
+    --amber: #8b5e1a;
+    --rose: #7a2d3e;
+
+    /* Typography */
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Crimson Pro', Georgia, serif;
+
+    /* Spacing */
+    --gap: 2rem;
+    --gutter: 4rem;
+}
+
+/* ----------------------------------------------------------------
+   Reset & Base
+---------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+
+/* ================================================================
+   CSS GRID — MAIN PAGE CONTAINER
+   ================================================================
+   Three equal columns with named rows.
+   The grid controls ALL major placement on the page.
+================================================================ */
+.page-grid {
+    display: grid;
+
+    /* Three columns: one wide center flanked by narrower sides */
+    grid-template-columns: 1fr 1fr 320px;
+
+    /* Named rows let us see the full page structure at a glance */
+    grid-template-rows:
+        auto
+        /* row 1: header      */
+        auto
+        /* row 2: main / side */
+        auto
+        /* row 3: divider     */
+        auto
+        /* row 4: cards       */
+        auto;
+    /* row 5: footer      */
+
+    gap: 0;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 var(--gap);
+}
+
+
+/* ================================================================
+   HEADER — spans ALL columns
+   grid-column-start: 1; grid-column-end: 4
+================================================================ */
+.site-header {
+    grid-column-start: 1;
+    grid-column-end: 4;
+    /* 4 = one past the last column */
+
+    padding: 2rem 0 0;
+}
+
+.header-inner {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-bottom: 1.5rem;
+}
+
+.header-left {
+    flex: 1;
+}
+
+.issue-tag {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.header-center {
+    flex: 1;
+    text-align: center;
+}
+
+.site-eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 300;
+    font-style: italic;
+    letter-spacing: 0.3em;
+    color: var(--ink-muted);
+    margin-bottom: 0.2rem;
+}
+
+.site-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    color: var(--ink);
+}
+
+.site-subtitle {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-top: 0.4rem;
+}
+
+.header-nav {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.8rem;
+    padding-bottom: 0.25rem;
+}
+
+.header-nav a {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    transition: color 0.2s;
+}
+
+.header-nav a:hover {
+    color: var(--accent);
+}
+
+.header-rule {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--ink) 20%, var(--ink) 80%, transparent);
+    margin-bottom: 0;
+}
+
+
+/* ================================================================
+   FEATURED STORY — columns 1 to 2 (spans two columns)
+   grid-column-start: 1; grid-column-end: 3
+================================================================ */
+.featured-story {
+    grid-column-start: 1;
+    grid-column-end: 3;
+    /* ends before column 3 (the sidebar) */
+
+    padding: 2.5rem 2.5rem 2.5rem 0;
+    border-right: 1px solid rgba(26, 20, 16, 0.15);
+    position: relative;
+}
+
+.featured-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.featured-image-wrap {
+    margin-bottom: 1.8rem;
+}
+
+.featured-image {
+    width: 100%;
+    height: 340px;
+    background-color: var(--ink);
+    background-image:
+        repeating-linear-gradient(45deg,
+            rgba(255, 255, 255, 0.02) 0px,
+            rgba(255, 255, 255, 0.02) 1px,
+            transparent 1px,
+            transparent 12px),
+        linear-gradient(160deg, #2a3a3e 0%, #1a2428 40%, #0d1618 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative architectural grid overlay */
+.featured-image::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+/* Accent bar */
+.featured-image::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40%;
+    height: 4px;
+    background-color: var(--accent);
+}
+
+.image-overlay {
+    position: absolute;
+    bottom: 1.2rem;
+    right: 1.2rem;
+}
+
+.category-tag {
+    display: inline-block;
+    background-color: var(--accent);
+    color: var(--white);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    font-family: var(--font-body);
+}
+
+.featured-text {}
+
+.featured-headline {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 1rem;
+}
+
+.featured-headline em {
+    color: var(--accent);
+    font-style: italic;
+}
+
+.featured-deck {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--ink-light);
+    line-height: 1.7;
+    max-width: 52ch;
+    margin-bottom: 1.2rem;
+}
+
+.featured-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    margin-bottom: 1.5rem;
+}
+
+.dot {
+    color: var(--accent);
+}
+
+.author {
+    font-style: italic;
+}
+
+.read-more-btn {
+    display: inline-block;
+    border: 1.5px solid var(--ink);
+    padding: 0.6rem 1.4rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    transition: background 0.25s, color 0.25s;
+}
+
+.read-more-btn:hover {
+    background: var(--ink);
+    color: var(--cream);
+}
+
+
+/* ================================================================
+   SIDEBAR — column 3 only
+   grid-column-start: 3; grid-column-end: 4
+================================================================ */
+.sidebar {
+    grid-column-start: 3;
+    grid-column-end: 4;
+
+    padding: 2.5rem 0 2.5rem 2.2rem;
+    background-color: var(--cream-dark);
+    border-left: 1px solid rgba(26, 20, 16, 0.1);
+}
+
+.sidebar-section {
+    margin-bottom: 1.5rem;
+}
+
+.sidebar-heading {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+}
+
+.sidebar-body {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--ink-light);
+    line-height: 1.7;
+    margin-bottom: 0.5rem;
+}
+
+.sidebar-sign {
+    font-style: italic;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    margin-top: 0.6rem;
+}
+
+.sidebar-divider {
+    height: 1px;
+    background-color: rgba(26, 20, 16, 0.15);
+    margin: 1.5rem 0;
+}
+
+.sidebar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.sidebar-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.list-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.list-title {
+    font-size: 0.95rem;
+    color: var(--ink);
+    font-weight: 400;
+    transition: color 0.2s;
+    cursor: pointer;
+}
+
+.list-title:hover {
+    color: var(--accent);
+}
+
+.sidebar-quote-block {
+    background-color: var(--ink);
+    padding: 1.4rem 1.2rem;
+    margin-right: 0;
+}
+
+.sidebar-pullquote {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.5;
+    margin-bottom: 0.7rem;
+}
+
+.sidebar-cite {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    font-style: normal;
+}
+
+
+/* ================================================================
+   SECTION DIVIDER — spans ALL columns
+   grid-column-start: 1; grid-column-end: 4
+================================================================ */
+.section-divider {
+    grid-column-start: 1;
+    grid-column-end: 4;
+
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem 0 1.5rem;
+}
+
+.divider-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(26, 20, 16, 0.2);
+}
+
+.divider-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    white-space: nowrap;
+}
+
+
+/* ================================================================
+   STORY CARDS — each sits in its own column
+   (No span — each card occupies exactly one column)
+================================================================ */
+
+/* Card 1: column 1 */
+.card-col-1 {
+    grid-column-start: 1;
+    grid-column-end: 2;
+}
+
+/* Card 2: column 2 */
+.card-col-2 {
+    grid-column-start: 2;
+    grid-column-end: 3;
+}
+
+/* Card 3: column 3 */
+.card-col-3 {
+    grid-column-start: 3;
+    grid-column-end: 4;
+}
+
+.story-card {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 2.5rem;
+}
+
+/* Edge padding: left card flush left, right card flush right */
+.card-col-1 {
+    padding-right: 1.5rem;
+}
+
+.card-col-2 {
+    padding: 0 1.5rem;
+}
+
+.card-col-3 {
+    padding-left: 1.5rem;
+}
+
+.card-image {
+    height: 180px;
+    position: relative;
+    margin-bottom: 1.2rem;
+    overflow: hidden;
+}
+
+/* Decorative patterned backgrounds for each card */
+.card-image--teal {
+    background-color: var(--teal);
+    background-image:
+        repeating-linear-gradient(-45deg,
+            rgba(255, 255, 255, 0.05) 0,
+            rgba(255, 255, 255, 0.05) 1px,
+            transparent 0,
+            transparent 50%);
+    background-size: 20px 20px;
+}
+
+.card-image--amber {
+    background-color: var(--amber);
+    background-image:
+        radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 60%),
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 40%);
+}
+
+.card-image--rose {
+    background-color: var(--rose);
+    background-image:
+        repeating-linear-gradient(0deg,
+            rgba(255, 255, 255, 0.04) 0px,
+            rgba(255, 255, 255, 0.04) 1px,
+            transparent 1px,
+            transparent 18px);
+}
+
+.card-cat {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+    font-family: var(--font-body);
+}
+
+.card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--ink);
+    margin-bottom: 0.7rem;
+}
+
+.card-excerpt {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--ink-light);
+    line-height: 1.65;
+    flex: 1;
+    margin-bottom: 1rem;
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    border-top: 1px solid rgba(26, 20, 16, 0.1);
+    padding-top: 0.7rem;
+}
+
+
+/* ================================================================
+   FOOTER — spans ALL columns
+   grid-column-start: 1; grid-column-end: 4
+================================================================ */
+.site-footer {
+    grid-column-start: 1;
+    grid-column-end: 4;
+
+    padding-top: 0;
+}
+
+.footer-rule {
+    height: 1px;
+    background: var(--ink);
+    margin-bottom: 2.5rem;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2.5rem;
+    gap: 3rem;
+}
+
+.footer-brand {}
+
+.footer-title {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+}
+
+.footer-tagline {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.footer-links {
+    display: flex;
+    gap: 4rem;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.footer-col-head {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.3rem;
+}
+
+.footer-col a {
+    font-size: 0.9rem;
+    color: var(--ink-light);
+    transition: color 0.2s;
+}
+
+.footer-col a:hover {
+    color: var(--accent);
+}
+
+.footer-copy {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    padding: 1.2rem 0 2rem;
+    border-top: 1px solid rgba(26, 20, 16, 0.12);
+}

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meridian — Design & Culture Magazine</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ============================================================
+       MAIN GRID CONTAINER
+       Three-column layout using CSS Grid
+  ============================================================ -->
+  <div class="page-grid">
+
+    <!-- ========================================================
+         HEADER — spans all 3 columns (grid-column: 1 / 4)
+    ======================================================== -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-left">
+          <span class="issue-tag">Issue 12 — Summer 2025</span>
+        </div>
+
+        <div class="header-center">
+          <p class="site-eyebrow">The</p>
+          <h1 class="site-title">MERIDIAN</h1>
+          <p class="site-subtitle">Design &amp; Culture</p>
+        </div>
+
+        <nav class="header-nav">
+          <a href="#">Arts</a>
+          <a href="#">Society</a>
+          <a href="#">Tech</a>
+          <a href="#">About</a>
+        </nav>
+      </div>
+      <div class="header-rule"></div>
+    </header>
+
+
+    <!-- ========================================================
+         FEATURED STORY — spans columns 1–2
+         Uses grid-column-start: 1; grid-column-end: 3
+    ======================================================== -->
+    <article class="featured-story">
+      <div class="featured-label">Featured</div>
+      <div class="featured-image-wrap">
+        <div class="featured-image">
+          <div class="image-overlay">
+            <span class="category-tag">Architecture</span>
+          </div>
+        </div>
+      </div>
+      <div class="featured-text">
+        <h2 class="featured-headline">
+          The New Language<br />
+          <em>of Urban Form</em>
+        </h2>
+        <p class="featured-deck">
+          As cities remake themselves after years of upheaval, a generation of architects
+          is asking harder questions — not just about what buildings look like, but
+          what they ask of the people who inhabit them.
+        </p>
+        <div class="featured-meta">
+          <span class="author">By Elena Vasquez</span>
+          <span class="dot">·</span>
+          <span class="read-time">9 min read</span>
+        </div>
+        <a href="#" class="read-more-btn">Read Article →</a>
+      </div>
+    </article>
+
+
+    <!-- ========================================================
+         SIDEBAR — sits in column 3 only
+         Uses grid-column-start: 3; grid-column-end: 4
+    ======================================================== -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <h3 class="sidebar-heading">Editor's Note</h3>
+        <p class="sidebar-body">
+          This issue is about the spaces between things — between the old world and
+          the new, between the designed and the discovered, between what cities
+          promise and what they deliver.
+        </p>
+        <p class="sidebar-body">
+          We hope you find something worth sitting with.
+        </p>
+        <p class="sidebar-sign">— T. Okonkwo, Editor</p>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-heading">Also in This Issue</h3>
+        <ul class="sidebar-list">
+          <li>
+            <span class="list-tag">Film</span>
+            <span class="list-title">Cinema's New Solitude</span>
+          </li>
+          <li>
+            <span class="list-tag">Fashion</span>
+            <span class="list-title">Texture as Language</span>
+          </li>
+          <li>
+            <span class="list-tag">Music</span>
+            <span class="list-title">The Return of the Record</span>
+          </li>
+          <li>
+            <span class="list-tag">Food</span>
+            <span class="list-title">Memory on a Plate</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="sidebar-section sidebar-quote-block">
+        <blockquote class="sidebar-pullquote">
+          "Design is not what it looks like. Design is how it works — and for whom."
+        </blockquote>
+        <cite class="sidebar-cite">— Attributed to Various</cite>
+      </div>
+    </aside>
+
+
+    <!-- ========================================================
+         SECTION LABEL — spans all 3 columns
+         Uses grid-column-start: 1; grid-column-end: 4
+    ======================================================== -->
+    <div class="section-divider">
+      <div class="divider-line"></div>
+      <span class="divider-label">Recent Stories</span>
+      <div class="divider-line"></div>
+    </div>
+
+
+    <!-- ========================================================
+         CARD 1 — column 1 only
+    ======================================================== -->
+    <div class="story-card card-col-1">
+      <div class="card-image card-image--teal">
+        <span class="card-cat">Society</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">The Quiet Revolution of Third Places</h3>
+        <p class="card-excerpt">
+          Cafés, libraries, parks — the spaces we gather in without agenda are
+          under pressure. What do we lose when they disappear?
+        </p>
+        <div class="card-meta">
+          <span>R. Nakamura</span>
+          <span>6 min</span>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ========================================================
+         CARD 2 — column 2 only
+    ======================================================== -->
+    <div class="story-card card-col-2">
+      <div class="card-image card-image--amber">
+        <span class="card-cat">Technology</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Slowness as a Design Principle</h3>
+        <p class="card-excerpt">
+          In a world of instant everything, a movement of designers is making
+          intentional friction central to their work.
+        </p>
+        <div class="card-meta">
+          <span>P. Delacroix</span>
+          <span>5 min</span>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ========================================================
+         CARD 3 — column 3 only
+    ======================================================== -->
+    <div class="story-card card-col-3">
+      <div class="card-image card-image--rose">
+        <span class="card-cat">Arts</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Paint, Time, and the Unfinished Work</h3>
+        <p class="card-excerpt">
+          Three painters whose studios are filled with canvases they've worked on
+          for a decade — and have no intention of finishing.
+        </p>
+        <div class="card-meta">
+          <span>L. Adeyemi</span>
+          <span>7 min</span>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ========================================================
+         FOOTER — spans all 3 columns (grid-column: 1 / 4)
+    ======================================================== -->
+    <footer class="site-footer">
+      <div class="footer-rule"></div>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <p class="footer-title">MERIDIAN</p>
+          <p class="footer-tagline">Design &amp; Culture — Published Quarterly</p>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-col">
+            <p class="footer-col-head">Magazine</p>
+            <a href="#">Current Issue</a>
+            <a href="#">Archive</a>
+            <a href="#">Subscribe</a>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col-head">Company</p>
+            <a href="#">About</a>
+            <a href="#">Careers</a>
+            <a href="#">Contact</a>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col-head">Follow</p>
+            <a href="#">Instagram</a>
+            <a href="#">Twitter / X</a>
+            <a href="#">Newsletter</a>
+          </div>
+        </div>
+      </div>
+      <p class="footer-copy">© 2025 Meridian. All rights reserved.</p>
+    </footer>
+
+  </div><!-- end .page-grid -->
+
+</body>
+</html>
